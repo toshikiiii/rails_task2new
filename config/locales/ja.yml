@@ -1,0 +1,18 @@
+ja:
+  activerecord:
+    errors:
+      models:
+        reservation:
+          attributes:
+            start_date:
+              blank: "を入力してください"
+            end_date:
+              blank: "を入力してください"
+            guest_count:
+              blank: "を入力してください"
+              not_a_number: "は数値で入力してください"
+              greater_than: "は%{count}以上にしてください"
+    messages:
+      blank: "を入力してください"
+      not_a_number: "は数値で入力してください"
+      greater_than: "は%{count}以上にしてください"

@@ -1,0 +1,9 @@
+<h1>予約詳細</h1>
+
+<p>施設名: <%= @reservation.room.name %></p>
+<p>チェックイン日: <%= @reservation.start_date %></p>
+<p>チェックアウト日: <%= @reservation.end_date %></p>
+<p>人数: <%= @reservation.guest_count %></p>
+<p>合計金額: ¥<%= @reservation.total_price %></p>
+
+<%= link_to "戻る", room_reservations_path(@reservation.room) %>

@@ -1,0 +1,15 @@
+<%= form_with model: @user, url: profile_update_path, method: :patch, local: true do |f| %>
+  <p>
+    <%= f.label :icon, "アイコン画像" %><br>
+    <%= f.file_field :icon %>
+  </p>
+  <p>
+    <%= f.label :name %><br>
+    <%= f.text_field :name %>
+  </p>
+  <p>
+    <%= f.label :introduction, "自己紹介" %><br>
+    <%= f.text_area :introduction %>
+  </p>
+  <%= f.submit "プロフィール更新" %>
+<% end %>

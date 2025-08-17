@@ -1,0 +1,27 @@
+# ja:
+#   devise:
+#     registrations:
+#       edit:
+#         title: "アカウント設定"
+#         email: "メールアドレス"
+#         password: "パスワード（変更しない場合は空欄）"
+#         password_confirmation: "パスワード確認"
+#         current_password: "現在のパスワード（変更を確認するために必要です）"
+#         cancel_account: "アカウントを削除"
+#         cancel_account_confirm: "本当に削除しますか？"
+
+ja:
+  errors:
+    messages:
+      not_saved: "入力内容にエラーがあります。"
+  devise:
+    registrations:
+      user:
+        signed_up: "アカウントを登録しました。"
+        updated: "アカウントを更新しました。"
+        destroyed: "アカウントを削除しました。"
+    sessions:
+      user:
+        signed_in: "ログインしました。"
+        signed_out: "ログアウトしました。"
+        invalid: "メールアドレスまたはパスワードが正しくありません。"
