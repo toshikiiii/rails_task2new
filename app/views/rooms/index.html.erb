@@ -1,0 +1,23 @@
+<h1>施設一覧</h1>
+
+<div class="rooms-container">
+  <% if @rooms.present? %>
+    <% @rooms.each do |room| %>
+      <div class="room-card" style="border: 1px solid #ccc; padding: 10px; margin-bottom: 15px; border-radius: 5px;">
+        <% if room.images.attached? %>
+          <%= image_tag room.images.first, size: "200x150", alt: room.name %>
+        <% else %>
+          <%= image_tag "https://rails-02-sample.herokuapp.com/assets/room/default-image.png", size: "200x150", alt: room.name %>
+        <% end %>
+
+        <h2><%= link_to room.name, room %></h2>
+        <p><strong>住所:</strong> <%= room.address %></p>
+        <p><%= room.description.truncate(50) %></p>
+        <p>¥<%= room.price %>/日</p>
+        <p>作成日: <%= room.created_at.strftime("%Y-%m-%d") %></p>
+      </div>
+    <% end %>
+  <% else %>
+    <p>まだ施設が登録されていません</p>
+  <% end %>
+</div>

@@ -1,0 +1,16 @@
+<h1>予約確認</h1>
+
+<p>施設名: <%= @room.name %></p>
+<p>チェックイン日: <%= @reservation.start_date %></p>
+<p>チェックアウト日: <%= @reservation.end_date %></p>
+<p>人数: <%= @reservation.guest_count %></p>
+<p>宿泊日数: <%= (@reservation.end_date - @reservation.start_date).to_i %>泊</p>
+<p>合計金額: ¥<%= @reservation.total_price %></p>
+
+<%= form_with model: [@room, @reservation], url: room_reservations_path(@room), local: true do |f| %>
+  <%= f.hidden_field :start_date, value: @reservation.start_date %>
+  <%= f.hidden_field :end_date, value: @reservation.end_date %>
+  <%= f.hidden_field :guest_count, value: @reservation.guest_count %>
+  <%= f.hidden_field :room_id, value: @room.id %>
+  <%= f.submit "予約を確定する" %>
+<% end %>

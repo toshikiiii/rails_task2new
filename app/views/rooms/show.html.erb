@@ -1,0 +1,16 @@
+<h1><%= @room.name %></h1>
+
+<% if @room.images.attached? %>
+  <% @room.images.each do |img| %>
+    <%= image_tag img, size: "300x200" %>
+  <% end %>
+<% else %>
+  <%= image_tag "https://rails-02-sample.herokuapp.com/assets/room/default-image.png" %>
+<% end %>
+
+<p><%= @room.description %></p>
+<p>¥<%= @room.price %>/日</p>
+
+<%= link_to "予約する", new_room_reservation_path(@room), class: "btn btn-primary" %>
+
+<%= link_to "戻る", request.referer || rooms_path %>

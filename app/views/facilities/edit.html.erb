@@ -1,0 +1,34 @@
+<h1>施設を編集</h1>
+
+<%= form_with(model: [current_user, @facility], local: true) do |f| %>
+  <p>
+    <%= f.label :name, "施設名" %><br>
+    <%= f.text_field :name %>
+  </p>
+
+  <p>
+    <%= f.label :detail, "詳細" %><br>
+    <%= f.text_area :detail %>
+  </p>
+
+  <p>
+    <%= f.label :price, "価格" %><br>
+    <%= f.number_field :price %>
+  </p>
+
+  <p>
+    <%= f.label :address, "住所" %><br>
+    <%= f.text_field :address %>
+  </p>
+
+  <p>
+    <%= f.label :images, "画像" %><br>
+    <%= f.file_field :images, multiple: true %>
+  </p>
+
+  <p>
+    <%= f.submit "更新" %>
+  </p>
+<% end %>
+
+<%= link_to "戻る", user_facilities_path(current_user) %>

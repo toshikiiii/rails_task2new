@@ -1,0 +1,30 @@
+<h1>施設を新規作成</h1>
+
+<%= form_with model: [current_user, @facility], local: true do |f| %>
+  <p>
+    <%= f.label :name, "施設名" %><br>
+    <%= f.text_field :name %>
+  </p>
+
+  <p>
+    <%= f.label :detail, "施設詳細" %><br>
+    <%= f.text_area :detail %>
+  </p>
+
+  <p>
+    <%= f.label :price, "料金（円）" %><br>
+    <%= f.number_field :price %>
+  </p>
+
+  <p>
+    <%= f.label :address, "住所" %><br>
+    <%= f.text_field :address %>
+  </p>
+
+  <p>
+    <%= f.label :images, "施設画像" %><br>
+    <%= f.file_field :images, multiple: true %>
+  </p>
+
+  <%= f.submit "登録" %>
+<% end %>

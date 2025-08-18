@@ -1,0 +1,30 @@
+<h1>予約一覧</h1>
+
+<% if @reservations.present? %>
+  <div class="reservations-container">
+    <% @reservations.each do |reservation| %>
+      <div class="reservation-card">
+        <% if reservation.room.images.attached? %>
+          <%= image_tag reservation.room.images.first, size: "200x150", alt: reservation.room.name %>
+        <% else %>
+          <%= image_tag "https://rails-02-sample.herokuapp.com/assets/room/default-image.png", size: "200x150", alt: reservation.room.name %>
+        <% end %>
+
+        <h2><%= link_to reservation.room.name, room_path(reservation.room) %></h2>
+        <p><strong>住所:</strong> <%= reservation.room.address %></p>
+        <p><%= reservation.room.description.truncate(50) %></p>
+        <p>チェックイン: <%= reservation.start_date %></p>
+        <p>チェックアウト: <%= reservation.end_date %></p>
+        <p>人数: <%= reservation.guest_count %> 人</p>
+        <p>合計料金: ¥<%= reservation.total_price %></p>
+        <p>予約日時: <%= reservation.created_at.strftime("%Y-%m-%d %H:%M") %></p>
+
+        <%= link_to "予約詳細", room_reservation_path(reservation.room, reservation), class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <p>まだ予約がありません</p>
+<% end %>
+
+<%= link_to "戻る", root_path %>

@@ -1,0 +1,21 @@
+<h1>登録施設一覧</h1>
+
+<% @facilities.each do |facility| %>
+  <div class="facility">
+    <h2><%= facility.name %></h2>
+    <p><%= facility.detail %></p>
+    <p>料金: <%= facility.price %>円</p>
+    <p>住所: <%= facility.address %></p>
+
+    <% if facility.images.attached? %>
+      <% facility.images.each do |image| %>
+        <%= image_tag image, width: 200 %>
+      <% end %>
+    <% end %>
+
+    <%= link_to "編集", edit_user_facility_path(current_user, facility), class: "btn btn-secondary" %>
+    <%= link_to "削除", user_facility_path(current_user, facility), method: :delete, data: { confirm: "削除しますか？" }, class: "btn btn-danger" %>
+  </div>
+<% end %>
+
+<%= link_to "戻る", root_path %>

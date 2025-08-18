@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Stay</title>
+    <title>宿泊予約アプリ</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -11,6 +11,62 @@
   </head>
 
   <body>
+    <!-- app/views/layouts/application.html.erb -->
+<header style="display:flex; justify-content: space-between; align-items:center; padding:10px 20px;">
+  <div class="logo">
+    <%= link_to "旅行するなら、どこに行きたい？", root_path, style:"font-weight:bold;" %>
+  </div>
+
+  <div class="search-bar">
+    <%= form_with url: search_rooms_path, method: :get, local: true do %>
+      <%= select_tag :area, options_for_select(["", "北海道", "東京都", "京都府", "大阪府"]) %>
+      <%= text_field_tag :keyword %>
+      <%= submit_tag "検索" %>
+    <% end %>
+  </div>
+
+  <% if user_signed_in? %>
+    <div class="user-menu" style="position: relative; display: inline-block;">
+      <span id="user-name" style="cursor: pointer;">
+        <%= current_user.name.presence || current_user.email %> ▼
+      </span>
+      <ul id="dropdown-menu" style="display: none; position: absolute; right: 0; top: 40px; background-color: white; border: 1px solid #ccc; border-radius: 5px; padding: 10px; list-style: none; min-width: 180px; z-index: 100;">
+        <li><%= link_to "施設新規登録", new_user_room_path(current_user) %></li>
+        <li><%= link_to "登録施設一覧", user_rooms_path(current_user) %></li>
+        <li><%= link_to "予約施設一覧", user_reservations_path(current_user) %></li>
+        <li><%= link_to "アカウント設定", edit_user_registration_path %></li>
+        <li><%= link_to "プロフィール", profile_edit_path %></li>
+        <li><%= link_to "ログアウト", destroy_user_session_path, method: :delete, id: "logout-link" %></li>
+      </ul>
+    </div>
+  <% else %>
+    <div>
+      <%= link_to 'ログイン', new_user_session_path %> |
+      <%= link_to '新規登録', new_user_registration_path %>
+    </div>
+  <% end %>
+</header>
     <%= yield %>
+
+    <script>
+      // ドロップダウン開閉
+      document.addEventListener("DOMContentLoaded", function() {
+        const userMenus = document.querySelectorAll(".user-menu");
+
+        userMenus.forEach(menuContainer => {
+          const userName = menuContainer.querySelector(".user-name");
+          const dropdown = menuContainer.querySelector(".dropdown-menu");
+
+          userName.addEventListener("click", function(e) {
+            e.stopPropagation();
+            dropdown.style.display = dropdown.style.display === "none" ? "block" : "none";
+          });
+
+          document.addEventListener("click", function() {
+            dropdown.style.display = "none";
+          });
+        });
+      });
+    </script>
   </body>
 </html>
