@@ -11,6 +11,7 @@
         <% end %>
 
         <h2><%= link_to reservation.room.name, room_path(reservation.room) %></h2>
+        <p><strong>住所:</strong> <%= reservation.room.address %></p>
         <p><%= reservation.room.description.truncate(50) %></p>
         <p>チェックイン: <%= reservation.start_date %></p>
         <p>チェックアウト: <%= reservation.end_date %></p>

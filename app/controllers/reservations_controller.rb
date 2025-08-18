@@ -26,19 +26,17 @@ class ReservationsController < ApplicationController
     @reservation.valid?  
   end
 
-  def create
-    @reservation = current_user.reservations.build(reservation_params)
-    @reservation.room = @room  
+ def create
+  @room = Room.find(params[:room_id])
+  @reservation = current_user.reservations.build(reservation_params)
+  @reservation.room = @room
 
-    if @reservation.save
-      redirect_to room_reservation_path(@room, @reservation), notice: "予約が確定しました"
-    else
-      render :new
-    
-      render :conmirm
-    end
+  if @reservation.save
+    redirect_to @reservation, notice: "予約が保存されました"
+  else
+    render :new
   end
-
+end
   private
 
   def set_room

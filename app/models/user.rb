@@ -4,8 +4,8 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
 
   # Associations
-  has_many :reservations
-  has_many :rooms
+  has_many :reservations, dependent: :destroy
+  has_many :rooms, dependent: :destroy
   has_many :facilities, dependent: :destroy
 
   # Validations

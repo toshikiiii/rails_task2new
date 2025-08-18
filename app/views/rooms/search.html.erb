@@ -11,6 +11,8 @@
         <% end %>
 
         <h2><%= link_to room.name, room %></h2>
+        <p><strong>住所:</strong> <%= room.address %></p>
+        <p><strong>エリア:</strong> <%= room.area %></p>
         <p><%= room.description.truncate(50) %></p>
         <p>¥<%= room.price %>/日</p>
         <p>作成日: <%= room.created_at.strftime("%Y-%m-%d") %></p>

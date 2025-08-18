@@ -1,18 +1,76 @@
 ja:
   activerecord:
+    models:
+      reservation: "予約"
+      user: "ユーザー"
+      room: "部屋"
+
+    attributes:
+      reservation:
+        start_date: "チェックイン日"
+        end_date: "チェックアウト日"
+        guest_count: "宿泊人数"
+      user:
+        email: "メールアドレス"
+        current_password: "現在のパスワード"
+        password: "新しいパスワード"
+        password_confirmation: "新しいパスワード（確認用）"
+        name: "名前"
+        introduction: "自己紹介"
+      room:
+        name: "部屋名"
+        description: "説明"
+        price: "料金"
+        address: "住所"
+        area: "地域"
+
     errors:
       models:
         reservation:
           attributes:
             start_date:
               blank: "を入力してください"
+              invalid: "は有効な日付を入力してください"
             end_date:
               blank: "を入力してください"
+              invalid: "は有効な日付を入力してください"
+              after_start_date: "はチェックイン日より後の日付にしてください"
             guest_count:
               blank: "を入力してください"
               not_a_number: "は数値で入力してください"
               greater_than: "は%{count}以上にしてください"
+        user:
+          attributes:
+            email:
+              blank: "を入力してください"
+              invalid: "は有効なメールアドレスを入力してください"
+            password:
+              blank: "を入力してください"
+              confirmation: "と確認用パスワードが一致しません"
+            current_password:
+              blank: "を入力してください"
+            name:
+              blank: "を入力してください"
+            introduction:
+              blank: "を入力してください"
+        room:
+          attributes:
+            name:
+              blank: "を入力してください"
+            description:
+              blank: "を入力してください"
+            price:
+              blank: "を入力してください"
+              not_a_number: "は数値で入力してください"
+            address:
+              blank: "を入力してください"
+            area:
+              blank: "を入力してください"
+
+  errors:
     messages:
       blank: "を入力してください"
       not_a_number: "は数値で入力してください"
       greater_than: "は%{count}以上にしてください"
+      confirmation: "と確認用パスワードが一致しません"
+    
